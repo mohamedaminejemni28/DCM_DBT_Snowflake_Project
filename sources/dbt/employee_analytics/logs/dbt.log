@@ -2848,3 +2848,1305 @@ create or replace transient table EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.agg_departm
 [0m02:21:51.382278 [debug] [Dummy-1   ]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 12.881832, "process_in_blocks": "0", "process_kernel_time": 1.04, "process_mem_max_rss": "510864", "process_out_blocks": "0", "process_user_time": 7.05}
 [0m02:21:51.382936 [debug] [Dummy-1   ]: Command `cli build` succeeded at 02:21:51.382669 after 12.88 seconds
 [0m02:21:51.383540 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 09:33:37.948075 | 6d8deadd-fb2a-43e3-99b6-0d23b412843e ==============================
+[0m09:33:37.948075 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m09:33:37.948958 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/tmp/dbt/logs', 'profiles_dir': '/tmp/dbt/', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'invocation_command': 'dbt ', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': '/tmp/dbt/target', 'static_parser': 'True', 'send_anonymous_usage_stats': 'False'}
+[0m09:33:38.236424 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m09:33:38.787535 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m09:33:38.961391 [info ] [Dummy-1   ]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m09:33:38.962090 [debug] [Dummy-1   ]: previous checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, current checksum: ab753f9482add4a846bb27025959f965636943c672cd904bd74aeb8fdb8e7fb1
+[0m09:33:38.962560 [info ] [Dummy-1   ]: Unable to do partial parsing because profile has changed
+[0m09:33:40.763525 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m09:33:40.765660 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m09:33:40.828233 [info ] [Dummy-1   ]: Found 6 models, 14 data tests, 3 sources, 475 macros
+[0m09:33:40.831946 [info ] [Dummy-1   ]: 
+[0m09:33:40.832482 [info ] [Dummy-1   ]: Concurrency: 4 threads (target='dev')
+[0m09:33:40.832945 [info ] [Dummy-1   ]: 
+[0m09:33:40.833741 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m09:33:40.840307 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_EMPLOYEE_ANALYTICS_DEV'
+[0m09:33:40.842095 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_EMPLOYEE_ANALYTICS_DEV'
+[0m09:33:40.932491 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV"
+[0m09:33:40.933235 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV"
+[0m09:33:40.933897 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV"} */
+show terse schemas in database EMPLOYEE_ANALYTICS_DEV
+    limit 10000
+[0m09:33:40.934516 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV"} */
+show terse schemas in database EMPLOYEE_ANALYTICS_DEV
+    limit 10000
+[0m09:33:40.935177 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:33:40.935714 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:33:41.561120 [debug] [ThreadPool]: SQL status: SUCCESS 6 in 0.625 seconds
+[0m09:33:41.633555 [debug] [ThreadPool]: SQL status: SUCCESS 6 in 0.698 seconds
+[0m09:33:41.638806 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_DEV, now list_EMPLOYEE_ANALYTICS_DEV_STAGING)
+[0m09:33:41.640640 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_DEV, now list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS)
+[0m09:33:41.654357 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_STAGING"
+[0m09:33:41.658269 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"
+[0m09:33:41.658848 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m09:33:41.659459 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m09:33:41.659922 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:33:41.660375 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:33:42.267268 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.607 seconds
+[0m09:33:42.271974 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_STAGING"
+[0m09:33:42.272812 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.612 seconds
+[0m09:33:42.273393 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_STAGING"} */
+show objects in EMPLOYEE_ANALYTICS_DEV.STAGING
+    limit 10000
+    
+;
+[0m09:33:42.275292 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"
+[0m09:33:42.276258 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"} */
+show objects in EMPLOYEE_ANALYTICS_DEV.ANALYTICS
+    limit 10000
+    
+;
+[0m09:33:42.431374 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 0.155 seconds
+[0m09:33:42.433491 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_STAGING"
+[0m09:33:42.434041 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m09:33:42.448153 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.171 seconds
+[0m09:33:42.450111 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"
+[0m09:33:42.450638 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "connection_name": "list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m09:33:42.512422 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.078 seconds
+[0m09:33:42.532843 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.082 seconds
+[0m09:33:42.544884 [debug] [Thread-2 (]: Began running node model.employee_analytics.stg_departments
+[0m09:33:42.545562 [debug] [Thread-3 (]: Began running node model.employee_analytics.stg_employee_events
+[0m09:33:42.546171 [debug] [Thread-4 (]: Began running node model.employee_analytics.stg_employees
+[0m09:33:42.546931 [info ] [Thread-2 (]: 1 of 20 START sql view model STAGING.stg_departments ........................... [RUN]
+[0m09:33:42.547761 [info ] [Thread-3 (]: 2 of 20 START sql view model STAGING.stg_employee_events ....................... [RUN]
+[0m09:33:42.548442 [info ] [Thread-4 (]: 3 of 20 START sql view model STAGING.stg_employees ............................. [RUN]
+[0m09:33:42.549161 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_DEV_STAGING, now model.employee_analytics.stg_departments)
+[0m09:33:42.549762 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_DEV_ANALYTICS, now model.employee_analytics.stg_employee_events)
+[0m09:33:42.550443 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.employee_analytics.stg_employees'
+[0m09:33:42.550966 [debug] [Thread-2 (]: Began compiling node model.employee_analytics.stg_departments
+[0m09:33:42.551540 [debug] [Thread-3 (]: Began compiling node model.employee_analytics.stg_employee_events
+[0m09:33:42.552032 [debug] [Thread-4 (]: Began compiling node model.employee_analytics.stg_employees
+[0m09:33:42.561207 [debug] [Thread-2 (]: Writing injected SQL for node "model.employee_analytics.stg_departments"
+[0m09:33:42.567687 [debug] [Thread-3 (]: Writing injected SQL for node "model.employee_analytics.stg_employee_events"
+[0m09:33:42.572005 [debug] [Thread-4 (]: Writing injected SQL for node "model.employee_analytics.stg_employees"
+[0m09:33:42.573244 [debug] [Thread-2 (]: Began executing node model.employee_analytics.stg_departments
+[0m09:33:42.574066 [debug] [Thread-3 (]: Began executing node model.employee_analytics.stg_employee_events
+[0m09:33:42.602091 [debug] [Thread-4 (]: Began executing node model.employee_analytics.stg_employees
+[0m09:33:42.620578 [debug] [Thread-2 (]: Writing runtime sql for node "model.employee_analytics.stg_departments"
+[0m09:33:42.635134 [debug] [Thread-3 (]: Writing runtime sql for node "model.employee_analytics.stg_employee_events"
+[0m09:33:42.640879 [debug] [Thread-4 (]: Writing runtime sql for node "model.employee_analytics.stg_employees"
+[0m09:33:42.642574 [debug] [Thread-2 (]: Using snowflake connection "model.employee_analytics.stg_departments"
+[0m09:33:42.643821 [debug] [Thread-3 (]: Using snowflake connection "model.employee_analytics.stg_employee_events"
+[0m09:33:42.644524 [debug] [Thread-2 (]: On model.employee_analytics.stg_departments: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.stg_departments"} */
+create or replace   view EMPLOYEE_ANALYTICS_DEV.STAGING.stg_departments
+  
+   as (
+    select department_id,trim(department_name) department_name,trim(department_head) department_head,trim(cost_center) cost_center from EMPLOYEE_ANALYTICS_DEV.RAW.DEPARTMENTS
+  );
+[0m09:33:42.645560 [debug] [Thread-4 (]: Using snowflake connection "model.employee_analytics.stg_employees"
+[0m09:33:42.646106 [debug] [Thread-3 (]: On model.employee_analytics.stg_employee_events: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.stg_employee_events"} */
+create or replace   view EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employee_events
+  
+   as (
+    select event_id,employee_id,upper(trim(event_type)) event_type,event_date,old_value,new_value from EMPLOYEE_ANALYTICS_DEV.RAW.EMPLOYEE_EVENTS
+  );
+[0m09:33:42.646654 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:33:42.647275 [debug] [Thread-4 (]: On model.employee_analytics.stg_employees: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.stg_employees"} */
+create or replace   view EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+  
+   as (
+    select employee_id,trim(employee_name) employee_name,lower(trim(email)) email,department_id,trim(job_title) job_title,join_date,exit_date,upper(trim(employment_status)) employment_status,salary,updated_at from EMPLOYEE_ANALYTICS_DEV.RAW.EMPLOYEES
+  );
+[0m09:33:42.647833 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:42.648561 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:33:43.485855 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.839 seconds
+[0m09:33:43.511745 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.864 seconds
+[0m09:33:43.516075 [info ] [Thread-2 (]: 1 of 20 OK created sql view model STAGING.stg_departments ...................... [[32mSUCCESS 1[0m in 0.96s]
+[0m09:33:43.516913 [info ] [Thread-3 (]: 2 of 20 OK created sql view model STAGING.stg_employee_events .................. [[32mSUCCESS 1[0m in 0.97s]
+[0m09:33:43.517770 [debug] [Thread-2 (]: Finished running node model.employee_analytics.stg_departments
+[0m09:33:43.518470 [debug] [Thread-3 (]: Finished running node model.employee_analytics.stg_employee_events
+[0m09:33:43.519891 [debug] [Thread-5 (]: Began running node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m09:33:43.520483 [debug] [Thread-2 (]: Began running node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m09:33:43.521464 [debug] [Thread-3 (]: Began running node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m09:33:43.522074 [info ] [Thread-5 (]: 4 of 20 START test not_null_stg_departments_department_id ...................... [RUN]
+[0m09:33:43.522703 [info ] [Thread-2 (]: 5 of 20 START test unique_stg_departments_department_id ........................ [RUN]
+[0m09:33:43.523446 [info ] [Thread-3 (]: 6 of 20 START test not_null_stg_employee_events_event_id ....................... [RUN]
+[0m09:33:43.524273 [debug] [Thread-5 (]: Acquiring new snowflake connection 'test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8'
+[0m09:33:43.524878 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_departments, now test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b)
+[0m09:33:43.525491 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_employee_events, now test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52)
+[0m09:33:43.526060 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m09:33:43.526615 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m09:33:43.527203 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m09:33:43.538810 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m09:33:43.547018 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m09:33:43.553064 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m09:33:43.554176 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.906 seconds
+[0m09:33:43.555271 [debug] [Thread-5 (]: Began executing node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m09:33:43.556123 [debug] [Thread-2 (]: Began executing node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m09:33:43.558952 [info ] [Thread-4 (]: 3 of 20 OK created sql view model STAGING.stg_employees ........................ [[32mSUCCESS 1[0m in 1.01s]
+[0m09:33:43.559732 [debug] [Thread-3 (]: Began executing node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m09:33:43.580543 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m09:33:43.584613 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m09:33:43.585475 [debug] [Thread-4 (]: Finished running node model.employee_analytics.stg_employees
+[0m09:33:43.589479 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m09:33:43.591182 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m09:33:43.592015 [debug] [Thread-4 (]: Began running node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m09:33:43.593442 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m09:33:43.594356 [debug] [Thread-5 (]: On test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select department_id
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_departments
+where department_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:43.595359 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m09:33:43.595948 [info ] [Thread-4 (]: 7 of 20 START test unique_stg_employee_events_event_id ......................... [RUN]
+[0m09:33:43.596607 [debug] [Thread-2 (]: On test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    department_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_departments
+where department_id is not null
+group by department_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:43.597196 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m09:33:43.597775 [debug] [Thread-3 (]: On test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select event_id
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employee_events
+where event_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:43.598466 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_employees, now test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c)
+[0m09:33:43.599014 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:33:43.599824 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:43.600379 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m09:33:43.606377 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m09:33:43.607297 [debug] [Thread-4 (]: Began executing node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m09:33:43.612651 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m09:33:43.613992 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m09:33:43.614590 [debug] [Thread-4 (]: On test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    event_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employee_events
+where event_id is not null
+group by event_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:43.615164 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:33:44.289934 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.693 seconds
+[0m09:33:44.294260 [info ] [Thread-5 (]: 4 of 20 PASS not_null_stg_departments_department_id ............................ [[32mPASS[0m in 0.77s]
+[0m09:33:44.295237 [debug] [Thread-5 (]: Finished running node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m09:33:44.295899 [debug] [Thread-5 (]: Began running node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m09:33:44.296778 [info ] [Thread-5 (]: 8 of 20 START test accepted_values_stg_employees_employment_status__ACTIVE__EXITED  [RUN]
+[0m09:33:44.297563 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8, now test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8)
+[0m09:33:44.298116 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m09:33:44.304739 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m09:33:44.305863 [debug] [Thread-5 (]: Began executing node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m09:33:44.310236 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m09:33:44.312348 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m09:33:44.313098 [debug] [Thread-5 (]: On test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with all_values as (
+
+    select
+        employment_status as value_field,
+        count(*) as n_records
+
+    from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+    group by employment_status
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'ACTIVE','EXITED'
+)
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:44.313662 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m09:33:44.332719 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.733 seconds
+[0m09:33:44.333547 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.734 seconds
+[0m09:33:44.335975 [info ] [Thread-3 (]: 6 of 20 PASS not_null_stg_employee_events_event_id ............................. [[32mPASS[0m in 0.81s]
+[0m09:33:44.338186 [info ] [Thread-2 (]: 5 of 20 PASS unique_stg_departments_department_id .............................. [[32mPASS[0m in 0.81s]
+[0m09:33:44.338989 [debug] [Thread-3 (]: Finished running node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m09:33:44.339739 [debug] [Thread-2 (]: Finished running node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m09:33:44.340363 [debug] [Thread-3 (]: Began running node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m09:33:44.341050 [debug] [Thread-2 (]: Began running node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m09:33:44.341705 [info ] [Thread-3 (]: 9 of 20 START test not_null_stg_employees_department_id ........................ [RUN]
+[0m09:33:44.342278 [info ] [Thread-2 (]: 10 of 20 START test not_null_stg_employees_employee_id ......................... [RUN]
+[0m09:33:44.342933 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52, now test.employee_analytics.not_null_stg_employees_department_id.a7701eed35)
+[0m09:33:44.343599 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b, now test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b)
+[0m09:33:44.344132 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m09:33:44.344678 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m09:33:44.350732 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m09:33:44.357770 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.743 seconds
+[0m09:33:44.359264 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m09:33:44.362732 [info ] [Thread-4 (]: 7 of 20 PASS unique_stg_employee_events_event_id ............................... [[32mPASS[0m in 0.76s]
+[0m09:33:44.363555 [debug] [Thread-3 (]: Began executing node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m09:33:44.364625 [debug] [Thread-4 (]: Finished running node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m09:33:44.365381 [debug] [Thread-2 (]: Began executing node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m09:33:44.369556 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m09:33:44.370315 [debug] [Thread-4 (]: Began running node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m09:33:44.374875 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m09:33:44.375872 [info ] [Thread-4 (]: 11 of 20 START test relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_  [RUN]
+[0m09:33:44.377099 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m09:33:44.378015 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c, now test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6)
+[0m09:33:44.379112 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m09:33:44.379712 [debug] [Thread-3 (]: On test.employee_analytics.not_null_stg_employees_department_id.a7701eed35: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select department_id
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+where department_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:44.380301 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m09:33:44.380896 [debug] [Thread-2 (]: On test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select employee_id
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+where employee_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:44.381471 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:44.388700 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m09:33:44.389306 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:33:44.390415 [debug] [Thread-4 (]: Began executing node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m09:33:44.394762 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m09:33:44.396398 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m09:33:44.397013 [debug] [Thread-4 (]: On test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select employee_id as from_field
+    from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employee_events
+    where employee_id is not null
+),
+
+parent as (
+    select employee_id as to_field
+    from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:44.397596 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:33:45.124066 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.735 seconds
+[0m09:33:45.126501 [info ] [Thread-2 (]: 10 of 20 PASS not_null_stg_employees_employee_id ............................... [[32mPASS[0m in 0.78s]
+[0m09:33:45.127497 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.746 seconds
+[0m09:33:45.128242 [debug] [Thread-2 (]: Finished running node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m09:33:45.130387 [info ] [Thread-3 (]: 9 of 20 PASS not_null_stg_employees_department_id .............................. [[32mPASS[0m in 0.79s]
+[0m09:33:45.131136 [debug] [Thread-2 (]: Began running node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m09:33:45.131965 [debug] [Thread-3 (]: Finished running node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m09:33:45.132531 [info ] [Thread-2 (]: 12 of 20 START test unique_stg_employees_employee_id ........................... [RUN]
+[0m09:33:45.133268 [debug] [Thread-3 (]: Began running node model.employee_analytics.agg_employee_movement
+[0m09:33:45.134009 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b, now test.employee_analytics.unique_stg_employees_employee_id.db72478d64)
+[0m09:33:45.134882 [info ] [Thread-3 (]: 13 of 20 START sql table model ANALYTICS.agg_employee_movement ................. [RUN]
+[0m09:33:45.135601 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m09:33:45.136242 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employees_department_id.a7701eed35, now model.employee_analytics.agg_employee_movement)
+[0m09:33:45.142064 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m09:33:45.142691 [debug] [Thread-3 (]: Began compiling node model.employee_analytics.agg_employee_movement
+[0m09:33:45.147492 [debug] [Thread-3 (]: Writing injected SQL for node "model.employee_analytics.agg_employee_movement"
+[0m09:33:45.148364 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.835 seconds
+[0m09:33:45.149088 [debug] [Thread-2 (]: Began executing node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m09:33:45.151768 [info ] [Thread-5 (]: 8 of 20 PASS accepted_values_stg_employees_employment_status__ACTIVE__EXITED ... [[32mPASS[0m in 0.85s]
+[0m09:33:45.152511 [debug] [Thread-3 (]: Began executing node model.employee_analytics.agg_employee_movement
+[0m09:33:45.156747 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m09:33:45.157603 [debug] [Thread-5 (]: Finished running node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m09:33:45.183971 [debug] [Thread-3 (]: Writing runtime sql for node "model.employee_analytics.agg_employee_movement"
+[0m09:33:45.185717 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m09:33:45.186560 [debug] [Thread-2 (]: On test.employee_analytics.unique_stg_employees_employee_id.db72478d64: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    employee_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees
+where employee_id is not null
+group by employee_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:45.187848 [debug] [Thread-3 (]: Using snowflake connection "model.employee_analytics.agg_employee_movement"
+[0m09:33:45.188379 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:33:45.188991 [debug] [Thread-3 (]: On model.employee_analytics.agg_employee_movement: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.agg_employee_movement"} */
+create or replace transient table EMPLOYEE_ANALYTICS_DEV.ANALYTICS.agg_employee_movement
+         as
+        (select date_trunc('month',event_date)::date month,count_if(event_type='JOINED') joiners,count_if(event_type='EXITED') exits,count_if(event_type='TRANSFERRED') transfers,count_if(event_type='PROMOTED') promotions,count_if(event_type='SALARY_CHANGE') salary_changes from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employee_events group by 1
+        );
+[0m09:33:45.189628 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:45.193252 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.796 seconds
+[0m09:33:45.195644 [info ] [Thread-4 (]: 11 of 20 PASS relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_  [[32mPASS[0m in 0.82s]
+[0m09:33:45.196444 [debug] [Thread-4 (]: Finished running node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m09:33:45.869928 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.681 seconds
+[0m09:33:45.872636 [info ] [Thread-2 (]: 12 of 20 PASS unique_stg_employees_employee_id ................................. [[32mPASS[0m in 0.74s]
+[0m09:33:45.873397 [debug] [Thread-2 (]: Finished running node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m09:33:45.874313 [debug] [Thread-5 (]: Began running node model.employee_analytics.dim_employees
+[0m09:33:45.875149 [info ] [Thread-5 (]: 14 of 20 START sql table model ANALYTICS.dim_employees ......................... [RUN]
+[0m09:33:45.875837 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8, now model.employee_analytics.dim_employees)
+[0m09:33:45.876351 [debug] [Thread-5 (]: Began compiling node model.employee_analytics.dim_employees
+[0m09:33:45.882303 [debug] [Thread-5 (]: Writing injected SQL for node "model.employee_analytics.dim_employees"
+[0m09:33:45.883040 [debug] [Thread-5 (]: Began executing node model.employee_analytics.dim_employees
+[0m09:33:45.886734 [debug] [Thread-5 (]: Writing runtime sql for node "model.employee_analytics.dim_employees"
+[0m09:33:45.888118 [debug] [Thread-5 (]: Using snowflake connection "model.employee_analytics.dim_employees"
+[0m09:33:45.888638 [debug] [Thread-5 (]: On model.employee_analytics.dim_employees: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.dim_employees"} */
+create or replace transient table EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees
+         as
+        (select e.employee_id,e.employee_name,e.email,e.job_title,d.department_name,d.cost_center,e.join_date,e.exit_date,e.employment_status,e.salary,datediff(month,e.join_date,coalesce(e.exit_date,current_date())) tenure_months from EMPLOYEE_ANALYTICS_DEV.STAGING.stg_employees e left join EMPLOYEE_ANALYTICS_DEV.STAGING.stg_departments d on e.department_id=d.department_id
+        );
+[0m09:33:45.889116 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m09:33:46.807521 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.618 seconds
+[0m09:33:46.810136 [info ] [Thread-3 (]: 13 of 20 OK created sql table model ANALYTICS.agg_employee_movement ............ [[32mSUCCESS 1[0m in 1.67s]
+[0m09:33:46.810864 [debug] [Thread-3 (]: Finished running node model.employee_analytics.agg_employee_movement
+[0m09:33:47.368018 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.479 seconds
+[0m09:33:47.370588 [info ] [Thread-5 (]: 14 of 20 OK created sql table model ANALYTICS.dim_employees .................... [[32mSUCCESS 1[0m in 1.49s]
+[0m09:33:47.371384 [debug] [Thread-5 (]: Finished running node model.employee_analytics.dim_employees
+[0m09:33:47.372629 [debug] [Thread-2 (]: Began running node test.employee_analytics.assert_exit_date_valid
+[0m09:33:47.373219 [debug] [Thread-4 (]: Began running node test.employee_analytics.assert_salary_positive
+[0m09:33:47.373785 [debug] [Thread-3 (]: Began running node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m09:33:47.374332 [debug] [Thread-5 (]: Began running node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m09:33:47.374894 [info ] [Thread-2 (]: 15 of 20 START test assert_exit_date_valid ..................................... [RUN]
+[0m09:33:47.375527 [info ] [Thread-4 (]: 16 of 20 START test assert_salary_positive ..................................... [RUN]
+[0m09:33:47.376070 [info ] [Thread-3 (]: 17 of 20 START test not_null_dim_employees_employee_id ......................... [RUN]
+[0m09:33:47.376600 [info ] [Thread-5 (]: 18 of 20 START test not_null_dim_employees_salary .............................. [RUN]
+[0m09:33:47.377213 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_employees_employee_id.db72478d64, now test.employee_analytics.assert_exit_date_valid)
+[0m09:33:47.377816 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6, now test.employee_analytics.assert_salary_positive)
+[0m09:33:47.378391 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.employee_analytics.agg_employee_movement, now test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291)
+[0m09:33:47.378938 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly model.employee_analytics.dim_employees, now test.employee_analytics.not_null_dim_employees_salary.1690cd4958)
+[0m09:33:47.379534 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.assert_exit_date_valid
+[0m09:33:47.380023 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.assert_salary_positive
+[0m09:33:47.380516 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m09:33:47.380987 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m09:33:47.385355 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.assert_exit_date_valid"
+[0m09:33:47.389105 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.assert_salary_positive"
+[0m09:33:47.394042 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m09:33:47.400590 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m09:33:47.401658 [debug] [Thread-2 (]: Began executing node test.employee_analytics.assert_exit_date_valid
+[0m09:33:47.402596 [debug] [Thread-4 (]: Began executing node test.employee_analytics.assert_salary_positive
+[0m09:33:47.403383 [debug] [Thread-3 (]: Began executing node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m09:33:47.406865 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.assert_exit_date_valid"
+[0m09:33:47.407490 [debug] [Thread-5 (]: Began executing node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m09:33:47.410855 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.assert_salary_positive"
+[0m09:33:47.414116 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m09:33:47.418698 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m09:33:47.419671 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.assert_exit_date_valid"
+[0m09:33:47.420888 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.assert_salary_positive"
+[0m09:33:47.422253 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m09:33:47.422811 [debug] [Thread-2 (]: On test.employee_analytics.assert_exit_date_valid: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.assert_exit_date_valid"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      select * from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees where exit_date is not null and exit_date < join_date
+      
+    ) dbt_internal_test
+[0m09:33:47.423805 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m09:33:47.424317 [debug] [Thread-4 (]: On test.employee_analytics.assert_salary_positive: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.assert_salary_positive"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      select * from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees where salary <= 0
+      
+    ) dbt_internal_test
+[0m09:33:47.424877 [debug] [Thread-3 (]: On test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select employee_id
+from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees
+where employee_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:47.425418 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:33:47.425927 [debug] [Thread-5 (]: On test.employee_analytics.not_null_dim_employees_salary.1690cd4958: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select salary
+from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees
+where salary is null
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:47.426433 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:33:47.426944 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:47.427642 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m09:33:48.207698 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.781 seconds
+[0m09:33:48.208477 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.782 seconds
+[0m09:33:48.209159 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.781 seconds
+[0m09:33:48.209840 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.784 seconds
+[0m09:33:48.212079 [info ] [Thread-3 (]: 17 of 20 PASS not_null_dim_employees_employee_id ............................... [[32mPASS[0m in 0.83s]
+[0m09:33:48.214001 [info ] [Thread-4 (]: 16 of 20 PASS assert_salary_positive ........................................... [[32mPASS[0m in 0.84s]
+[0m09:33:48.216002 [info ] [Thread-5 (]: 18 of 20 PASS not_null_dim_employees_salary .................................... [[32mPASS[0m in 0.84s]
+[0m09:33:48.217851 [info ] [Thread-2 (]: 15 of 20 PASS assert_exit_date_valid ........................................... [[32mPASS[0m in 0.84s]
+[0m09:33:48.218595 [debug] [Thread-3 (]: Finished running node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m09:33:48.219339 [debug] [Thread-4 (]: Finished running node test.employee_analytics.assert_salary_positive
+[0m09:33:48.220048 [debug] [Thread-5 (]: Finished running node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m09:33:48.220714 [debug] [Thread-2 (]: Finished running node test.employee_analytics.assert_exit_date_valid
+[0m09:33:48.221326 [debug] [Thread-3 (]: Began running node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m09:33:48.222600 [info ] [Thread-3 (]: 19 of 20 START test unique_dim_employees_employee_id ........................... [RUN]
+[0m09:33:48.223330 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291, now test.employee_analytics.unique_dim_employees_employee_id.79828c8f30)
+[0m09:33:48.223854 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m09:33:48.229328 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m09:33:48.230047 [debug] [Thread-3 (]: Began executing node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m09:33:48.233871 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m09:33:48.235138 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m09:33:48.235705 [debug] [Thread-3 (]: On test.employee_analytics.unique_dim_employees_employee_id.79828c8f30: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    employee_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees
+where employee_id is not null
+group by employee_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m09:33:48.236240 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m09:33:48.906441 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.670 seconds
+[0m09:33:48.908700 [info ] [Thread-3 (]: 19 of 20 PASS unique_dim_employees_employee_id ................................. [[32mPASS[0m in 0.69s]
+[0m09:33:48.909443 [debug] [Thread-3 (]: Finished running node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m09:33:48.910535 [debug] [Thread-4 (]: Began running node model.employee_analytics.agg_department_summary
+[0m09:33:48.911512 [info ] [Thread-4 (]: 20 of 20 START sql table model ANALYTICS.agg_department_summary ................ [RUN]
+[0m09:33:48.912188 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.assert_salary_positive, now model.employee_analytics.agg_department_summary)
+[0m09:33:48.912703 [debug] [Thread-4 (]: Began compiling node model.employee_analytics.agg_department_summary
+[0m09:33:48.916907 [debug] [Thread-4 (]: Writing injected SQL for node "model.employee_analytics.agg_department_summary"
+[0m09:33:48.917681 [debug] [Thread-4 (]: Began executing node model.employee_analytics.agg_department_summary
+[0m09:33:48.921572 [debug] [Thread-4 (]: Writing runtime sql for node "model.employee_analytics.agg_department_summary"
+[0m09:33:48.922833 [debug] [Thread-4 (]: Using snowflake connection "model.employee_analytics.agg_department_summary"
+[0m09:33:48.923439 [debug] [Thread-4 (]: On model.employee_analytics.agg_department_summary: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "dev", "node_id": "model.employee_analytics.agg_department_summary"} */
+create or replace transient table EMPLOYEE_ANALYTICS_DEV.ANALYTICS.agg_department_summary
+         as
+        (select department_name,count(*) total_employees,count_if(employment_status='ACTIVE') active_employees,count_if(employment_status='EXITED') exited_employees,round(avg(salary),2) avg_salary,round(avg(tenure_months),1) avg_tenure_months from EMPLOYEE_ANALYTICS_DEV.ANALYTICS.dim_employees group by department_name
+        );
+[0m09:33:48.923952 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:33:50.225608 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 1.301 seconds
+[0m09:33:50.230392 [info ] [Thread-4 (]: 20 of 20 OK created sql table model ANALYTICS.agg_department_summary ........... [[32mSUCCESS 1[0m in 1.32s]
+[0m09:33:50.231184 [debug] [Thread-4 (]: Finished running node model.employee_analytics.agg_department_summary
+[0m09:33:50.234523 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m09:33:50.235315 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.assert_exit_date_valid' was properly closed.
+[0m09:33:50.236036 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.unique_dim_employees_employee_id.79828c8f30' was properly closed.
+[0m09:33:50.236471 [debug] [Dummy-1   ]: Connection 'model.employee_analytics.agg_department_summary' was properly closed.
+[0m09:33:50.236858 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.not_null_dim_employees_salary.1690cd4958' was properly closed.
+[0m09:33:50.237419 [info ] [Dummy-1   ]: 
+[0m09:33:50.237871 [info ] [Dummy-1   ]: Finished running 3 table models, 14 data tests, 3 view models in 0 hours 0 minutes and 9.40 seconds (9.40s).
+[0m09:33:50.240681 [debug] [Dummy-1   ]: Command end result
+[0m09:33:50.264522 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m09:33:50.266231 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m09:33:50.272611 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m09:33:50.273088 [info ] [Dummy-1   ]: 
+[0m09:33:50.273658 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m09:33:50.274174 [info ] [Dummy-1   ]: 
+[0m09:33:50.274688 [info ] [Dummy-1   ]: Done. PASS=20 WARN=0 ERROR=0 SKIP=0 TOTAL=20
+[0m09:33:50.276384 [debug] [Dummy-1   ]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 12.404565, "process_in_blocks": "0", "process_kernel_time": 0.97, "process_mem_max_rss": "520524", "process_out_blocks": "0", "process_user_time": 6.6}
+[0m09:33:50.276991 [debug] [Dummy-1   ]: Command `cli build` succeeded at 09:33:50.276743 after 12.41 seconds
+[0m09:33:50.277507 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 10:18:40.120809 | 67a823b6-9d92-4e8c-91f6-7252645b5468 ==============================
+[0m10:18:40.120809 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m10:18:40.121738 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt/', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt ', 'introspect': 'True', 'log_format': 'default', 'target_path': '/tmp/dbt/target', 'static_parser': 'True', 'send_anonymous_usage_stats': 'False'}
+[0m10:18:40.407176 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m10:18:40.950546 [debug] [Dummy-1   ]: checksum: ab753f9482add4a846bb27025959f965636943c672cd904bd74aeb8fdb8e7fb1, vars: {}, profile: , target: stage, version: 1.9.4
+[0m10:18:41.133964 [info ] [Dummy-1   ]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m10:18:41.134616 [debug] [Dummy-1   ]: previous checksum: ab753f9482add4a846bb27025959f965636943c672cd904bd74aeb8fdb8e7fb1, current checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25
+[0m10:18:41.135083 [info ] [Dummy-1   ]: Unable to do partial parsing because profile has changed
+[0m10:18:42.960365 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m10:18:42.962581 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m10:18:43.026955 [info ] [Dummy-1   ]: Found 6 models, 14 data tests, 3 sources, 475 macros
+[0m10:18:43.030569 [info ] [Dummy-1   ]: 
+[0m10:18:43.031194 [info ] [Dummy-1   ]: Concurrency: 4 threads (target='stage')
+[0m10:18:43.031664 [info ] [Dummy-1   ]: 
+[0m10:18:43.032526 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m10:18:43.039184 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_EMPLOYEE_ANALYTICS_STAGE'
+[0m10:18:43.041101 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_EMPLOYEE_ANALYTICS_STAGE'
+[0m10:18:43.132044 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE"
+[0m10:18:43.132814 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE"
+[0m10:18:43.133367 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE"} */
+show terse schemas in database EMPLOYEE_ANALYTICS_STAGE
+    limit 10000
+[0m10:18:43.133877 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE"} */
+show terse schemas in database EMPLOYEE_ANALYTICS_STAGE
+    limit 10000
+[0m10:18:43.134336 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:18:43.134791 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:18:44.020192 [debug] [ThreadPool]: SQL status: SUCCESS 6 in 0.885 seconds
+[0m10:18:44.041286 [debug] [ThreadPool]: SQL status: SUCCESS 6 in 0.907 seconds
+[0m10:18:44.046155 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_EMPLOYEE_ANALYTICS_STAGE_STAGING'
+[0m10:18:44.047919 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_STAGE, now list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS)
+[0m10:18:44.061523 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"
+[0m10:18:44.065444 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"
+[0m10:18:44.066031 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m10:18:44.066542 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m10:18:44.066998 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:18:44.067495 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:18:44.576636 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.509 seconds
+[0m10:18:44.581532 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"
+[0m10:18:44.582117 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"} */
+show objects in EMPLOYEE_ANALYTICS_STAGE.STAGING
+    limit 10000
+    
+;
+[0m10:18:44.648665 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.581 seconds
+[0m10:18:44.650771 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"
+[0m10:18:44.651346 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"} */
+show objects in EMPLOYEE_ANALYTICS_STAGE.ANALYTICS
+    limit 10000
+    
+;
+[0m10:18:44.721363 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.139 seconds
+[0m10:18:44.723400 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"
+[0m10:18:44.724035 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m10:18:44.803856 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.152 seconds
+[0m10:18:44.805922 [debug] [ThreadPool]: Using snowflake connection "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"
+[0m10:18:44.806471 [debug] [ThreadPool]: On list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "connection_name": "list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m10:18:44.822367 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.098 seconds
+[0m10:18:44.889880 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.083 seconds
+[0m10:18:44.902155 [debug] [Thread-2 (]: Began running node model.employee_analytics.stg_departments
+[0m10:18:44.902835 [debug] [Thread-3 (]: Began running node model.employee_analytics.stg_employee_events
+[0m10:18:44.903464 [debug] [Thread-4 (]: Began running node model.employee_analytics.stg_employees
+[0m10:18:44.904361 [info ] [Thread-2 (]: 1 of 20 START sql view model STAGING.stg_departments ........................... [RUN]
+[0m10:18:44.905125 [info ] [Thread-3 (]: 2 of 20 START sql view model STAGING.stg_employee_events ....................... [RUN]
+[0m10:18:44.905817 [info ] [Thread-4 (]: 3 of 20 START sql view model STAGING.stg_employees ............................. [RUN]
+[0m10:18:44.906526 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_STAGE_STAGING, now model.employee_analytics.stg_departments)
+[0m10:18:44.907136 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_STAGE_ANALYTICS, now model.employee_analytics.stg_employee_events)
+[0m10:18:44.907745 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly list_EMPLOYEE_ANALYTICS_STAGE, now model.employee_analytics.stg_employees)
+[0m10:18:44.908376 [debug] [Thread-2 (]: Began compiling node model.employee_analytics.stg_departments
+[0m10:18:44.908909 [debug] [Thread-3 (]: Began compiling node model.employee_analytics.stg_employee_events
+[0m10:18:44.909435 [debug] [Thread-4 (]: Began compiling node model.employee_analytics.stg_employees
+[0m10:18:44.918758 [debug] [Thread-2 (]: Writing injected SQL for node "model.employee_analytics.stg_departments"
+[0m10:18:44.925649 [debug] [Thread-3 (]: Writing injected SQL for node "model.employee_analytics.stg_employee_events"
+[0m10:18:44.930562 [debug] [Thread-4 (]: Writing injected SQL for node "model.employee_analytics.stg_employees"
+[0m10:18:44.931946 [debug] [Thread-2 (]: Began executing node model.employee_analytics.stg_departments
+[0m10:18:44.932800 [debug] [Thread-3 (]: Began executing node model.employee_analytics.stg_employee_events
+[0m10:18:44.950669 [debug] [Thread-4 (]: Began executing node model.employee_analytics.stg_employees
+[0m10:18:44.980700 [debug] [Thread-3 (]: Writing runtime sql for node "model.employee_analytics.stg_employee_events"
+[0m10:18:44.976411 [debug] [Thread-2 (]: Writing runtime sql for node "model.employee_analytics.stg_departments"
+[0m10:18:44.986853 [debug] [Thread-4 (]: Writing runtime sql for node "model.employee_analytics.stg_employees"
+[0m10:18:44.988601 [debug] [Thread-3 (]: Using snowflake connection "model.employee_analytics.stg_employee_events"
+[0m10:18:44.989940 [debug] [Thread-2 (]: Using snowflake connection "model.employee_analytics.stg_departments"
+[0m10:18:44.990690 [debug] [Thread-3 (]: On model.employee_analytics.stg_employee_events: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.stg_employee_events"} */
+create or replace   view EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employee_events
+  
+   as (
+    select event_id,employee_id,upper(trim(event_type)) event_type,event_date,old_value,new_value from EMPLOYEE_ANALYTICS_STAGE.RAW.EMPLOYEE_EVENTS
+  );
+[0m10:18:44.991871 [debug] [Thread-4 (]: Using snowflake connection "model.employee_analytics.stg_employees"
+[0m10:18:44.992490 [debug] [Thread-2 (]: On model.employee_analytics.stg_departments: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.stg_departments"} */
+create or replace   view EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_departments
+  
+   as (
+    select department_id,trim(department_name) department_name,trim(department_head) department_head,trim(cost_center) cost_center from EMPLOYEE_ANALYTICS_STAGE.RAW.DEPARTMENTS
+  );
+[0m10:18:44.993078 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:18:44.993659 [debug] [Thread-4 (]: On model.employee_analytics.stg_employees: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.stg_employees"} */
+create or replace   view EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+  
+   as (
+    select employee_id,trim(employee_name) employee_name,lower(trim(email)) email,department_id,trim(job_title) job_title,join_date,exit_date,upper(trim(employment_status)) employment_status,salary,updated_at from EMPLOYEE_ANALYTICS_STAGE.RAW.EMPLOYEES
+  );
+[0m10:18:44.994226 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:18:44.994878 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:18:45.915060 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.922 seconds
+[0m10:18:45.923905 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.929 seconds
+[0m10:18:45.930285 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.936 seconds
+[0m10:18:45.947594 [info ] [Thread-3 (]: 2 of 20 OK created sql view model STAGING.stg_employee_events .................. [[32mSUCCESS 1[0m in 1.03s]
+[0m10:18:45.948441 [info ] [Thread-4 (]: 3 of 20 OK created sql view model STAGING.stg_employees ........................ [[32mSUCCESS 1[0m in 1.04s]
+[0m10:18:45.949168 [info ] [Thread-2 (]: 1 of 20 OK created sql view model STAGING.stg_departments ...................... [[32mSUCCESS 1[0m in 1.04s]
+[0m10:18:45.949925 [debug] [Thread-3 (]: Finished running node model.employee_analytics.stg_employee_events
+[0m10:18:45.950602 [debug] [Thread-4 (]: Finished running node model.employee_analytics.stg_employees
+[0m10:18:45.951253 [debug] [Thread-2 (]: Finished running node model.employee_analytics.stg_departments
+[0m10:18:45.952560 [debug] [Thread-5 (]: Began running node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m10:18:45.953110 [debug] [Thread-3 (]: Began running node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m10:18:45.954147 [debug] [Thread-4 (]: Began running node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m10:18:45.954725 [debug] [Thread-2 (]: Began running node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m10:18:45.955544 [info ] [Thread-5 (]: 4 of 20 START test not_null_stg_employee_events_event_id ....................... [RUN]
+[0m10:18:45.956257 [info ] [Thread-3 (]: 5 of 20 START test unique_stg_employee_events_event_id ......................... [RUN]
+[0m10:18:45.956900 [info ] [Thread-4 (]: 6 of 20 START test accepted_values_stg_employees_employment_status__ACTIVE__EXITED  [RUN]
+[0m10:18:45.957521 [info ] [Thread-2 (]: 7 of 20 START test not_null_stg_employees_department_id ........................ [RUN]
+[0m10:18:45.958369 [debug] [Thread-5 (]: Acquiring new snowflake connection 'test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52'
+[0m10:18:45.959028 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_employee_events, now test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c)
+[0m10:18:45.959652 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_employees, now test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8)
+[0m10:18:45.960305 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.employee_analytics.stg_departments, now test.employee_analytics.not_null_stg_employees_department_id.a7701eed35)
+[0m10:18:45.960886 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m10:18:45.961397 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m10:18:45.961868 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m10:18:45.962331 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m10:18:45.973845 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m10:18:45.982315 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m10:18:45.988502 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m10:18:45.996573 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m10:18:45.997908 [debug] [Thread-5 (]: Began executing node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m10:18:45.998846 [debug] [Thread-3 (]: Began executing node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m10:18:45.999864 [debug] [Thread-4 (]: Began executing node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m10:18:46.017755 [debug] [Thread-2 (]: Began executing node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m10:18:46.020561 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m10:18:46.024669 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m10:18:46.028797 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m10:18:46.032815 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m10:18:46.034514 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"
+[0m10:18:46.036018 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"
+[0m10:18:46.037529 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"
+[0m10:18:46.039761 [debug] [Thread-5 (]: On test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select event_id
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employee_events
+where event_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.040939 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"
+[0m10:18:46.041609 [debug] [Thread-3 (]: On test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    event_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employee_events
+where event_id is not null
+group by event_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.042283 [debug] [Thread-4 (]: On test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with all_values as (
+
+    select
+        employment_status as value_field,
+        count(*) as n_records
+
+    from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+    group by employment_status
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'ACTIVE','EXITED'
+)
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.042885 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m10:18:46.043492 [debug] [Thread-2 (]: On test.employee_analytics.not_null_stg_employees_department_id.a7701eed35: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_stg_employees_department_id.a7701eed35"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select department_id
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+where department_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.044179 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:18:46.044733 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:18:46.045506 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:18:46.766699 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.721 seconds
+[0m10:18:46.771061 [info ] [Thread-2 (]: 7 of 20 PASS not_null_stg_employees_department_id .............................. [[32mPASS[0m in 0.81s]
+[0m10:18:46.772083 [debug] [Thread-2 (]: Finished running node test.employee_analytics.not_null_stg_employees_department_id.a7701eed35
+[0m10:18:46.772766 [debug] [Thread-2 (]: Began running node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m10:18:46.773472 [info ] [Thread-2 (]: 8 of 20 START test not_null_stg_employees_employee_id .......................... [RUN]
+[0m10:18:46.774172 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employees_department_id.a7701eed35, now test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b)
+[0m10:18:46.774658 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m10:18:46.781093 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m10:18:46.781997 [debug] [Thread-2 (]: Began executing node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m10:18:46.786243 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m10:18:46.787562 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"
+[0m10:18:46.788270 [debug] [Thread-2 (]: On test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select employee_id
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+where employee_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.788826 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:18:46.793031 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.750 seconds
+[0m10:18:46.795579 [info ] [Thread-5 (]: 4 of 20 PASS not_null_stg_employee_events_event_id ............................. [[32mPASS[0m in 0.84s]
+[0m10:18:46.796569 [debug] [Thread-5 (]: Finished running node test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52
+[0m10:18:46.797256 [debug] [Thread-5 (]: Began running node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m10:18:46.797950 [info ] [Thread-5 (]: 9 of 20 START test relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_  [RUN]
+[0m10:18:46.798647 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employee_events_event_id.ec250bcb52, now test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6)
+[0m10:18:46.799180 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m10:18:46.806686 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m10:18:46.807556 [debug] [Thread-5 (]: Began executing node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m10:18:46.811626 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m10:18:46.813201 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"
+[0m10:18:46.813788 [debug] [Thread-5 (]: On test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select employee_id as from_field
+    from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employee_events
+    where employee_id is not null
+),
+
+parent as (
+    select employee_id as to_field
+    from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.814319 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m10:18:46.866139 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.822 seconds
+[0m10:18:46.870537 [info ] [Thread-3 (]: 5 of 20 PASS unique_stg_employee_events_event_id ............................... [[32mPASS[0m in 0.91s]
+[0m10:18:46.871468 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.827 seconds
+[0m10:18:46.872278 [debug] [Thread-3 (]: Finished running node test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c
+[0m10:18:46.874491 [info ] [Thread-4 (]: 6 of 20 PASS accepted_values_stg_employees_employment_status__ACTIVE__EXITED ... [[32mPASS[0m in 0.91s]
+[0m10:18:46.875283 [debug] [Thread-3 (]: Began running node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m10:18:46.876414 [debug] [Thread-4 (]: Finished running node test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8
+[0m10:18:46.876984 [info ] [Thread-3 (]: 10 of 20 START test unique_stg_employees_employee_id ........................... [RUN]
+[0m10:18:46.877609 [debug] [Thread-4 (]: Began running node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m10:18:46.878340 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_employee_events_event_id.d61930ab8c, now test.employee_analytics.unique_stg_employees_employee_id.db72478d64)
+[0m10:18:46.878913 [info ] [Thread-4 (]: 11 of 20 START test not_null_stg_departments_department_id ..................... [RUN]
+[0m10:18:46.879563 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m10:18:46.880357 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.accepted_values_stg_employees_employment_status__ACTIVE__EXITED.696b0099c8, now test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8)
+[0m10:18:46.886224 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m10:18:46.886840 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m10:18:46.893090 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m10:18:46.901526 [debug] [Thread-3 (]: Began executing node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m10:18:46.906259 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m10:18:46.906943 [debug] [Thread-4 (]: Began executing node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m10:18:46.918602 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m10:18:46.920216 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"
+[0m10:18:46.921342 [debug] [Thread-3 (]: On test.employee_analytics.unique_stg_employees_employee_id.db72478d64: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.unique_stg_employees_employee_id.db72478d64"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    employee_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees
+where employee_id is not null
+group by employee_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.922370 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"
+[0m10:18:46.922928 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:18:46.923558 [debug] [Thread-4 (]: On test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select department_id
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_departments
+where department_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:46.924352 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:18:47.340511 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.551 seconds
+[0m10:18:47.342889 [info ] [Thread-2 (]: 8 of 20 PASS not_null_stg_employees_employee_id ................................ [[32mPASS[0m in 0.57s]
+[0m10:18:47.343700 [debug] [Thread-2 (]: Finished running node test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b
+[0m10:18:47.344396 [debug] [Thread-2 (]: Began running node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m10:18:47.345016 [info ] [Thread-2 (]: 12 of 20 START test unique_stg_departments_department_id ....................... [RUN]
+[0m10:18:47.345670 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_employees_employee_id.7f6f73d15b, now test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b)
+[0m10:18:47.346173 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m10:18:47.354432 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m10:18:47.356226 [debug] [Thread-2 (]: Began executing node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m10:18:47.360298 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m10:18:47.361681 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"
+[0m10:18:47.362306 [debug] [Thread-2 (]: On test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    department_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_departments
+where department_id is not null
+group by department_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:47.362832 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:18:47.474688 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.660 seconds
+[0m10:18:47.477454 [info ] [Thread-5 (]: 9 of 20 PASS relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_  [[32mPASS[0m in 0.68s]
+[0m10:18:47.478327 [debug] [Thread-5 (]: Finished running node test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6
+[0m10:18:47.479026 [debug] [Thread-5 (]: Began running node model.employee_analytics.agg_employee_movement
+[0m10:18:47.479904 [info ] [Thread-5 (]: 13 of 20 START sql table model ANALYTICS.agg_employee_movement ................. [RUN]
+[0m10:18:47.480604 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly test.employee_analytics.relationships_stg_employee_events_employee_id__employee_id__ref_stg_employees_.d0912f39d6, now model.employee_analytics.agg_employee_movement)
+[0m10:18:47.481117 [debug] [Thread-5 (]: Began compiling node model.employee_analytics.agg_employee_movement
+[0m10:18:47.485590 [debug] [Thread-5 (]: Writing injected SQL for node "model.employee_analytics.agg_employee_movement"
+[0m10:18:47.486438 [debug] [Thread-5 (]: Began executing node model.employee_analytics.agg_employee_movement
+[0m10:18:47.504487 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.581 seconds
+[0m10:18:47.513129 [debug] [Thread-5 (]: Writing runtime sql for node "model.employee_analytics.agg_employee_movement"
+[0m10:18:47.515508 [info ] [Thread-3 (]: 10 of 20 PASS unique_stg_employees_employee_id ................................. [[32mPASS[0m in 0.64s]
+[0m10:18:47.516588 [debug] [Thread-3 (]: Finished running node test.employee_analytics.unique_stg_employees_employee_id.db72478d64
+[0m10:18:47.517842 [debug] [Thread-5 (]: Using snowflake connection "model.employee_analytics.agg_employee_movement"
+[0m10:18:47.518726 [debug] [Thread-5 (]: On model.employee_analytics.agg_employee_movement: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.agg_employee_movement"} */
+create or replace transient table EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.agg_employee_movement
+         as
+        (select date_trunc('month',event_date)::date month,count_if(event_type='JOINED') joiners,count_if(event_type='EXITED') exits,count_if(event_type='TRANSFERRED') transfers,count_if(event_type='PROMOTED') promotions,count_if(event_type='SALARY_CHANGE') salary_changes from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employee_events group by 1
+        );
+[0m10:18:47.519266 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m10:18:47.546810 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.622 seconds
+[0m10:18:47.549288 [info ] [Thread-4 (]: 11 of 20 PASS not_null_stg_departments_department_id ........................... [[32mPASS[0m in 0.67s]
+[0m10:18:47.550118 [debug] [Thread-4 (]: Finished running node test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8
+[0m10:18:47.947107 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.584 seconds
+[0m10:18:47.949751 [info ] [Thread-2 (]: 12 of 20 PASS unique_stg_departments_department_id ............................. [[32mPASS[0m in 0.60s]
+[0m10:18:47.950564 [debug] [Thread-2 (]: Finished running node test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b
+[0m10:18:47.951562 [debug] [Thread-3 (]: Began running node model.employee_analytics.dim_employees
+[0m10:18:47.952391 [info ] [Thread-3 (]: 14 of 20 START sql table model ANALYTICS.dim_employees ......................... [RUN]
+[0m10:18:47.953095 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_employees_employee_id.db72478d64, now model.employee_analytics.dim_employees)
+[0m10:18:47.953630 [debug] [Thread-3 (]: Began compiling node model.employee_analytics.dim_employees
+[0m10:18:47.960490 [debug] [Thread-3 (]: Writing injected SQL for node "model.employee_analytics.dim_employees"
+[0m10:18:47.961340 [debug] [Thread-3 (]: Began executing node model.employee_analytics.dim_employees
+[0m10:18:47.965814 [debug] [Thread-3 (]: Writing runtime sql for node "model.employee_analytics.dim_employees"
+[0m10:18:47.967294 [debug] [Thread-3 (]: Using snowflake connection "model.employee_analytics.dim_employees"
+[0m10:18:47.967962 [debug] [Thread-3 (]: On model.employee_analytics.dim_employees: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.dim_employees"} */
+create or replace transient table EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees
+         as
+        (select e.employee_id,e.employee_name,e.email,e.job_title,d.department_name,d.cost_center,e.join_date,e.exit_date,e.employment_status,e.salary,datediff(month,e.join_date,coalesce(e.exit_date,current_date())) tenure_months from EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_employees e left join EMPLOYEE_ANALYTICS_STAGE.STAGING.stg_departments d on e.department_id=d.department_id
+        );
+[0m10:18:47.968516 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:18:48.806309 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.287 seconds
+[0m10:18:48.809601 [info ] [Thread-5 (]: 13 of 20 OK created sql table model ANALYTICS.agg_employee_movement ............ [[32mSUCCESS 1[0m in 1.33s]
+[0m10:18:48.810434 [debug] [Thread-5 (]: Finished running node model.employee_analytics.agg_employee_movement
+[0m10:18:49.148856 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.180 seconds
+[0m10:18:49.151566 [info ] [Thread-3 (]: 14 of 20 OK created sql table model ANALYTICS.dim_employees .................... [[32mSUCCESS 1[0m in 1.20s]
+[0m10:18:49.152423 [debug] [Thread-3 (]: Finished running node model.employee_analytics.dim_employees
+[0m10:18:49.153794 [debug] [Thread-2 (]: Began running node test.employee_analytics.assert_exit_date_valid
+[0m10:18:49.154372 [debug] [Thread-4 (]: Began running node test.employee_analytics.assert_salary_positive
+[0m10:18:49.154971 [debug] [Thread-5 (]: Began running node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m10:18:49.155617 [debug] [Thread-3 (]: Began running node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m10:18:49.156279 [info ] [Thread-2 (]: 15 of 20 START test assert_exit_date_valid ..................................... [RUN]
+[0m10:18:49.156933 [info ] [Thread-4 (]: 16 of 20 START test assert_salary_positive ..................................... [RUN]
+[0m10:18:49.157537 [info ] [Thread-5 (]: 17 of 20 START test not_null_dim_employees_employee_id ......................... [RUN]
+[0m10:18:49.158143 [info ] [Thread-3 (]: 18 of 20 START test not_null_dim_employees_salary .............................. [RUN]
+[0m10:18:49.158888 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.employee_analytics.unique_stg_departments_department_id.8e1b8b707b, now test.employee_analytics.assert_exit_date_valid)
+[0m10:18:49.159611 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_stg_departments_department_id.ce7f6f5cf8, now test.employee_analytics.assert_salary_positive)
+[0m10:18:49.160303 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly model.employee_analytics.agg_employee_movement, now test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291)
+[0m10:18:49.160926 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.employee_analytics.dim_employees, now test.employee_analytics.not_null_dim_employees_salary.1690cd4958)
+[0m10:18:49.161452 [debug] [Thread-2 (]: Began compiling node test.employee_analytics.assert_exit_date_valid
+[0m10:18:49.161933 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.assert_salary_positive
+[0m10:18:49.162415 [debug] [Thread-5 (]: Began compiling node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m10:18:49.162886 [debug] [Thread-3 (]: Began compiling node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m10:18:49.167477 [debug] [Thread-2 (]: Writing injected SQL for node "test.employee_analytics.assert_exit_date_valid"
+[0m10:18:49.172106 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.assert_salary_positive"
+[0m10:18:49.177924 [debug] [Thread-5 (]: Writing injected SQL for node "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m10:18:49.185707 [debug] [Thread-3 (]: Writing injected SQL for node "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m10:18:49.186895 [debug] [Thread-2 (]: Began executing node test.employee_analytics.assert_exit_date_valid
+[0m10:18:49.187760 [debug] [Thread-4 (]: Began executing node test.employee_analytics.assert_salary_positive
+[0m10:18:49.188725 [debug] [Thread-5 (]: Began executing node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m10:18:49.192905 [debug] [Thread-2 (]: Writing runtime sql for node "test.employee_analytics.assert_exit_date_valid"
+[0m10:18:49.193552 [debug] [Thread-3 (]: Began executing node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m10:18:49.197576 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.assert_salary_positive"
+[0m10:18:49.201366 [debug] [Thread-5 (]: Writing runtime sql for node "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m10:18:49.206893 [debug] [Thread-3 (]: Writing runtime sql for node "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m10:18:49.208004 [debug] [Thread-2 (]: Using snowflake connection "test.employee_analytics.assert_exit_date_valid"
+[0m10:18:49.209603 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.assert_salary_positive"
+[0m10:18:49.210873 [debug] [Thread-5 (]: Using snowflake connection "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"
+[0m10:18:49.211517 [debug] [Thread-2 (]: On test.employee_analytics.assert_exit_date_valid: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.assert_exit_date_valid"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      select * from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees where exit_date is not null and exit_date < join_date
+      
+    ) dbt_internal_test
+[0m10:18:49.212579 [debug] [Thread-3 (]: Using snowflake connection "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"
+[0m10:18:49.213162 [debug] [Thread-4 (]: On test.employee_analytics.assert_salary_positive: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.assert_salary_positive"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      select * from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees where salary <= 0
+      
+    ) dbt_internal_test
+[0m10:18:49.213733 [debug] [Thread-5 (]: On test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select employee_id
+from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees
+where employee_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:49.214288 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:18:49.214850 [debug] [Thread-3 (]: On test.employee_analytics.not_null_dim_employees_salary.1690cd4958: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.not_null_dim_employees_salary.1690cd4958"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select salary
+from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees
+where salary is null
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:49.215374 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:18:49.215951 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m10:18:49.216620 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:18:49.873042 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.657 seconds
+[0m10:18:49.873861 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 0.658 seconds
+[0m10:18:49.874593 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.660 seconds
+[0m10:18:49.875256 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.659 seconds
+[0m10:18:49.877682 [info ] [Thread-4 (]: 16 of 20 PASS assert_salary_positive ........................................... [[32mPASS[0m in 0.72s]
+[0m10:18:49.880059 [info ] [Thread-5 (]: 17 of 20 PASS not_null_dim_employees_employee_id ............................... [[32mPASS[0m in 0.72s]
+[0m10:18:49.882280 [info ] [Thread-2 (]: 15 of 20 PASS assert_exit_date_valid ........................................... [[32mPASS[0m in 0.72s]
+[0m10:18:49.884527 [info ] [Thread-3 (]: 18 of 20 PASS not_null_dim_employees_salary .................................... [[32mPASS[0m in 0.72s]
+[0m10:18:49.885340 [debug] [Thread-4 (]: Finished running node test.employee_analytics.assert_salary_positive
+[0m10:18:49.886058 [debug] [Thread-5 (]: Finished running node test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291
+[0m10:18:49.886729 [debug] [Thread-2 (]: Finished running node test.employee_analytics.assert_exit_date_valid
+[0m10:18:49.887402 [debug] [Thread-3 (]: Finished running node test.employee_analytics.not_null_dim_employees_salary.1690cd4958
+[0m10:18:49.888159 [debug] [Thread-4 (]: Began running node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m10:18:49.889287 [info ] [Thread-4 (]: 19 of 20 START test unique_dim_employees_employee_id ........................... [RUN]
+[0m10:18:49.889993 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.employee_analytics.assert_salary_positive, now test.employee_analytics.unique_dim_employees_employee_id.79828c8f30)
+[0m10:18:49.890474 [debug] [Thread-4 (]: Began compiling node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m10:18:49.896539 [debug] [Thread-4 (]: Writing injected SQL for node "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m10:18:49.897339 [debug] [Thread-4 (]: Began executing node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m10:18:49.901396 [debug] [Thread-4 (]: Writing runtime sql for node "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m10:18:49.902618 [debug] [Thread-4 (]: Using snowflake connection "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"
+[0m10:18:49.903180 [debug] [Thread-4 (]: On test.employee_analytics.unique_dim_employees_employee_id.79828c8f30: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "test.employee_analytics.unique_dim_employees_employee_id.79828c8f30"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    employee_id as unique_field,
+    count(*) as n_records
+
+from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees
+where employee_id is not null
+group by employee_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m10:18:49.903680 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:18:50.449918 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.546 seconds
+[0m10:18:50.452383 [info ] [Thread-4 (]: 19 of 20 PASS unique_dim_employees_employee_id ................................. [[32mPASS[0m in 0.56s]
+[0m10:18:50.453173 [debug] [Thread-4 (]: Finished running node test.employee_analytics.unique_dim_employees_employee_id.79828c8f30
+[0m10:18:50.454269 [debug] [Thread-5 (]: Began running node model.employee_analytics.agg_department_summary
+[0m10:18:50.455219 [info ] [Thread-5 (]: 20 of 20 START sql table model ANALYTICS.agg_department_summary ................ [RUN]
+[0m10:18:50.456031 [debug] [Thread-5 (]: Re-using an available connection from the pool (formerly test.employee_analytics.not_null_dim_employees_employee_id.ef83a0c291, now model.employee_analytics.agg_department_summary)
+[0m10:18:50.456569 [debug] [Thread-5 (]: Began compiling node model.employee_analytics.agg_department_summary
+[0m10:18:50.461141 [debug] [Thread-5 (]: Writing injected SQL for node "model.employee_analytics.agg_department_summary"
+[0m10:18:50.461941 [debug] [Thread-5 (]: Began executing node model.employee_analytics.agg_department_summary
+[0m10:18:50.466228 [debug] [Thread-5 (]: Writing runtime sql for node "model.employee_analytics.agg_department_summary"
+[0m10:18:50.467617 [debug] [Thread-5 (]: Using snowflake connection "model.employee_analytics.agg_department_summary"
+[0m10:18:50.468324 [debug] [Thread-5 (]: On model.employee_analytics.agg_department_summary: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "employee_analytics", "target_name": "stage", "node_id": "model.employee_analytics.agg_department_summary"} */
+create or replace transient table EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.agg_department_summary
+         as
+        (select department_name,count(*) total_employees,count_if(employment_status='ACTIVE') active_employees,count_if(employment_status='EXITED') exited_employees,round(avg(salary),2) avg_salary,round(avg(tenure_months),1) avg_tenure_months from EMPLOYEE_ANALYTICS_STAGE.ANALYTICS.dim_employees group by department_name
+        );
+[0m10:18:50.468857 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m10:18:51.746948 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.278 seconds
+[0m10:18:51.752284 [info ] [Thread-5 (]: 20 of 20 OK created sql table model ANALYTICS.agg_department_summary ........... [[32mSUCCESS 1[0m in 1.30s]
+[0m10:18:51.753086 [debug] [Thread-5 (]: Finished running node model.employee_analytics.agg_department_summary
+[0m10:18:51.756210 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m10:18:51.756929 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.unique_dim_employees_employee_id.79828c8f30' was properly closed.
+[0m10:18:51.757524 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.not_null_dim_employees_salary.1690cd4958' was properly closed.
+[0m10:18:51.757951 [debug] [Dummy-1   ]: Connection 'test.employee_analytics.assert_exit_date_valid' was properly closed.
+[0m10:18:51.758352 [debug] [Dummy-1   ]: Connection 'model.employee_analytics.agg_department_summary' was properly closed.
+[0m10:18:51.758927 [info ] [Dummy-1   ]: 
+[0m10:18:51.759462 [info ] [Dummy-1   ]: Finished running 3 table models, 14 data tests, 3 view models in 0 hours 0 minutes and 8.73 seconds (8.73s).
+[0m10:18:51.762492 [debug] [Dummy-1   ]: Command end result
+[0m10:18:51.788166 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m10:18:51.790278 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m10:18:51.797308 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m10:18:51.797843 [info ] [Dummy-1   ]: 
+[0m10:18:51.798441 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m10:18:51.798910 [info ] [Dummy-1   ]: 
+[0m10:18:51.799402 [info ] [Dummy-1   ]: Done. PASS=20 WARN=0 ERROR=0 SKIP=0 TOTAL=20
+[0m10:18:51.801318 [debug] [Dummy-1   ]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 11.756021, "process_in_blocks": "0", "process_kernel_time": 0.97, "process_mem_max_rss": "526472", "process_out_blocks": "0", "process_user_time": 6.54}
+[0m10:18:51.801974 [debug] [Dummy-1   ]: Command `cli build` succeeded at 10:18:51.801716 after 11.76 seconds
+[0m10:18:51.802564 [debug] [Dummy-1   ]: Flushing usage events
